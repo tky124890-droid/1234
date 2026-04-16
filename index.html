@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>數字 1A2B — 猜數字遊戲</title>
+  <meta name="description" content="精美的 1A2B 猜數字遊戲，挑戰你的邏輯推理！選擇 3、4、5 或 6 個數字的難度，猜出隱藏的數字順序。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+  <!-- 撒花容器 -->
+  <div id="confetti-container"></div>
+
+  <div class="app-container">
+    <!-- 標題 -->
+    <header class="app-header">
+      <h1 class="app-title">數字 1A2B</h1>
+      <p class="app-subtitle">極簡邏輯，極致挑戰</p>
+    </header>
+
+    <!-- ===== 難度選擇畫面 ===== -->
+    <section id="level-select" class="level-select">
+      <h2 class="level-select-title">選擇位數</h2>
+      <p class="level-select-desc">猜出所有數字的正確順序！數字不會重複。</p>
+
+      <div class="level-buttons">
+        <button class="level-btn" data-level="3" id="level-btn-3">
+          <span class="level-number">3</span>
+          <span class="level-label">個數字</span>
+          <span class="level-subtitle">入門難度</span>
+        </button>
+        <button class="level-btn" data-level="4" id="level-btn-4">
+          <span class="level-number">4</span>
+          <span class="level-label">個數字</span>
+          <span class="level-subtitle">標準難度</span>
+        </button>
+        <button class="level-btn" data-level="5" id="level-btn-5">
+          <span class="level-number">5</span>
+          <span class="level-label">個數字</span>
+          <span class="level-subtitle">專家難度</span>
+        </button>
+        <button class="level-btn" data-level="6" id="level-btn-6">
+          <span class="level-number">6</span>
+          <span class="level-label">個數字</span>
+          <span class="level-subtitle">地獄難度</span>
+        </button>
+      </div>
+
+      <button class="rules-toggle" id="rules-toggle">📖 遊戲規則</button>
+
+      <div class="rules-panel hidden" id="rules-panel">
+        <h3>🎯 遊戲規則</h3>
+        <ul>
+          <li>系統會隨機產生一組<strong>不重複的數字</strong>。</li>
+          <li>你要猜出這些數字的<strong>正確順序</strong>。</li>
+          <li>顯示「<strong>X 個對</strong>」表示有 X 個數字的<strong>數值與位置皆正確</strong>。</li>
+          <li>所有數字<strong>不會重複</strong>。</li>
+          <li>可以猜<strong>無限次</strong>，直到猜對為止！</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 遊戲畫面 ===== -->
+    <section id="game-screen" class="game-screen hidden">
+      <!-- 頂欄 -->
+      <div class="game-topbar">
+        <div class="game-info">
+          <div class="game-badge">
+            <span class="badge-dot"></span>
+            <span id="current-level-display">4 個數字</span>
+          </div>
+          <span class="guess-counter" id="guess-counter">第 0 次猜測</span>
+        </div>
+        <div class="game-actions">
+          <button class="icon-btn" id="replay-btn" title="同難度再來一局">🔄</button>
+          <button class="icon-btn" id="restart-btn" title="回到選單">🏠</button>
+        </div>
+      </div>
+
+      <!-- 顏色提示 -->
+
+
+      <!-- 猜測輸入 -->
+      <div class="guess-input-area">
+        <div id="guess-input"></div>
+      </div>
+
+      <!-- 遊戲內容區（包含歷史與註記） -->
+      <div class="game-main-content">
+        <!-- 歷史記錄 -->
+        <div class="history-section" id="guess-history"></div>
+        
+        <!-- 側邊註記 -->
+        <div class="notes-section">
+          <div class="notes-header">📝 隨手註記</div>
+          <textarea id="game-notes" placeholder="在此記錄推敲過程..."></textarea>
+        </div>
+      </div>
+
+      <!-- 鍵盤 -->
+      <div class="keyboard-section">
+        <div id="keyboard"></div>
+      </div>
+    </section>
+
+    <!-- ===== 勝利畫面 ===== -->
+    <div id="win-overlay" class="win-overlay hidden">
+      <div class="win-card">
+        <div class="win-emoji">🎉</div>
+        <h2 class="win-title">恭喜猜對了！</h2>
+        <div class="win-attempts" id="win-attempts"></div>
+        <div class="win-actions">
+          <button class="win-btn win-btn-primary" id="win-replay-btn">🔄 再來一局</button>
+          <button class="win-btn win-btn-secondary" id="win-change-level-btn">📊 換難度</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+
+</body>
+</html>
